@@ -1,10 +1,10 @@
 ![PoV Tree Trim](https://cdn.hexium.gg/upload/3571/images/0c9a9fc9594a24b3aadce05c.png)
 
-# PoV Tree Trim (PoV 7 temporary)
+# PoV Tree Trim
 
 > **Unofficial sub mod** by Valheim_Senfdeckel. It is not part of Path of Valheiman and is not made, supported or endorsed by treextr or by the authors of the other mods it works with.
 
-> **Temporary package for Path of Valheiman 7 (beta).** PoV 7 is not on Hexium yet, so this package lists no PoV dependency: install **Path of Valheiman 7** (7.2.1 or 7.3.0) yourself. This package exists until PoV 7 is released. Without Path of Valheiman the plugin switches itself off.
+> **For Path of Valheiman 7 (7.5.1).** PoV 7 is not on Hexium yet, so this package lists no PoV dependency: install **Path of Valheiman 7** yourself. Without Path of Valheiman the plugin switches itself off. This package replaces **PoV Tree Trim PoV 7 temporary**, which is no longer listed. It is the same plugin: remove the old package before you install this one, and never install both. Settings carry over (same plugin ID and config file).
 
 Small client fix for **Path of Valheiman 7**: the passive tree window no longer freezes while the mouse moves over nodes. Tooltips and the weapon damage preview show the same text as before. They are only computed later and in smaller steps.
 
@@ -51,7 +51,7 @@ What it does not change:
 
 ## Installation
 
-Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plugins/Valheim_Senfdeckel-PoV_Tree_Trim_PoV_7_temporary/`.
+Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plugins/Valheim_Senfdeckel-PoV_Tree_Trim/`.
 
 **Client only.** Not needed on the server; on a dedicated server the plugin switches itself off with a log line. There is no version check between players: someone without the plugin can still join and simply still has the problem.
 
@@ -75,7 +75,7 @@ Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plug
 
 ## Compatibility
 
-- Made for Path of Valheiman 7.2.1 and 7.3.0, one DLL for both. The plugin does not reference PoV.
+- Made for Path of Valheiman 7.2.1 and 7.3.0; in offline binding tests the same DLL also binds with everything on to 7.4.0, 7.5.0 and 7.5.1; in the game it also runs with 7.5.1 (see below). The plugin does not reference PoV.
 - Before it patches anything, the plugin checks the places in PoV it relies on. For the parts that reuse results it also compares a fingerprint of PoV's method bodies (opcodes and the names of the methods, fields, types and strings they use, including the bodies of their lambdas and iterators; numbers the compiler assigns and numeric constants are not part of it).
 - It stays off completely and writes a log line if
   - Path of Valheiman is not loaded, or the game runs as a dedicated server;
@@ -89,6 +89,8 @@ Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plug
 
 PoV versions:
 
+- **7.5.1:** in our players' setup since 2026-12-09 (our Version 3.0.0); version 1.0.3 is the same code as 1.0.2. In an offline binding test against the 7.5.1 DLL everything is on and the patches are accepted (core logic 90 checks, fingerprint 22 checks, 0 failed). In a free test by one player (about 17 minutes; the client loaded 101 plugins, 0 failed) the startup line reported everything on (`3 von 3 Stellen`) and the plugin wrote no error line. No measurement was taken there. The startup line still names 7.2.1 and 7.3.0.
+- **7.5.0:** not run in the game. Offline binding test: everything on, patches accepted. Read from PoV's code, PoV 7.5.0 added a cache to `NornOracle.BoostOf`, which removes part of the cause; the stat computations for every node passed over remain. Whether the plugin is still needed under 7.5 was not measured: the planned run with and without it did not take place.
 - **7.3.0:** checked in the game with the automated run below. Everything on.
 - **7.2.1:** version 1.0.2 was checked only offline against the 7.2.1 DLL (everything on). In the game, 7.2.1 was run with 1.0.1, which has the same core logic.
 - **7.4.0:** not run in the game. In an offline binding test against the 7.4.0 DLL all stored fingerprints matched and all 8 patches were accepted. The startup line still names 7.2.1 and 7.3.0.
@@ -111,7 +113,7 @@ Other mods:
 - The run calls PoV's own pointer methods. It does not check the real mouse (raycast, mouse wheel, dragging with a held button), the real Alt key, or how smooth it feels.
 - Version 1.0.1 passed the same run under PoV 7.2.1 on 2026-12-07 (90 passed, 0 failed, 1 left out).
 - Offline test program against the shipped DLL: core logic 90 checks, fingerprint 22 checks, 0 failed; binding against the PoV 7.2.1 and 7.3.0 DLLs with everything on and 8 patches accepted.
-- Part of our players' setup since the evening of 2026-12-07, with PoV 7.3.0. This page has no measurement from normal play yet; all numbers are from the automated run.
+- Part of our players' setup since the evening of 2026-12-07, with PoV 7.3.0, and since 2026-12-09 with PoV 7.5.1. This page has no measurement from normal play yet; all numbers are from the automated run.
 - Not checked: the raven nest of PoV 7.3.0 (class Raven's Shadow) and jewels in nest sockets. The test character has the class `JotunHeir`. Read from the code, PoV 7.3.0 runs at most one class computation per jewel in a nest socket in every stat computation, and the plugin does not reuse that one. Whether this is noticeable was not measured.
 - Not measured: other characters and classes, a slower PC, a session on a dedicated server.
 
@@ -122,7 +124,7 @@ Other mods:
 
 ## Download
 
-Releases are on Hexium: https://valheim.hexium.gg/mods/Valheim_Senfdeckel/PoV_Tree_Trim_PoV_7_temporary
+Releases are on Hexium: https://valheim.hexium.gg/mods/Valheim_Senfdeckel/PoV_Tree_Trim
 
 ## Building
 

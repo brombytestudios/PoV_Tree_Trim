@@ -1,7 +1,11 @@
 # Changelog
 
+## 1.0.3 (2026-12-09)
+- Same code as 1.0.2 (only the version number changed). Published as the main package for PoV 7; replaces PoV Tree Trim PoV 7 temporary.
+- Path of Valheiman 7.5.1: in our offline binding test everything is on and the patches are accepted. In our players' setup with PoV 7.5.1 since 2026-12-09. The startup line still names 7.2.1 and 7.3.0.
+
 ## 1.0.2 (2026-12-07)
-- First release on Hexium.
+- First release on Hexium, as PoV Tree Trim PoV 7 temporary.
 - One DLL for Path of Valheiman 7.2.1 and 7.3.0.
 - The fingerprint of PoV's methods no longer counts the running numbers the compiler assigns, and now includes the bodies of the lambdas, local functions and iterators a method uses. Under PoV 7.3.0 only such a number had changed in `FillDmgPanel`.
 - Class values also bind to `ClassTrees.AddStats` with three parameters (PoV 7.3.0); `ClassTrees.CountedNodes` is part of the fingerprint there.
